@@ -372,6 +372,13 @@ logging:
       # See https://circleci.com/docs/container-runner/#container-permissions for minimal required permissions
       rules: []
 
+  resourceUsage:
+    # -- Mount the node's cgroups read-only into the logging container of task pods with service
+    # containers, so it reports the whole pod's CPU and memory use. Needs hostPath volumes, which
+    # Pod Security baseline and restricted reject. Otherwise, each task reports its primary
+    # container's own use.
+    enabled: false
+
 # -- Proxy Support for Container Agent
 proxy:
   # -- If false, all proxy settings are ignored
