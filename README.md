@@ -2,7 +2,7 @@
 
 For deploying a CircleCI Container Agent
 
-![Version: 101.2.3](https://img.shields.io/badge/Version-101.2.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.15](https://img.shields.io/badge/AppVersion-3.1.15-informational?style=flat-square)
+![Version: 101.3.0](https://img.shields.io/badge/Version-101.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.1.15](https://img.shields.io/badge/AppVersion-3.1.15-informational?style=flat-square)
 
 ## Support
 
@@ -103,7 +103,7 @@ The command removes all the Kubernetes objects associated with the chart and del
 | agent.ssh.startPort | int | `54782` | Define the start port for SSH. This, combined with `agent.ssh.numPorts`, is used to define a range of ports. Be aware that you may need to configure your firewall or security groups to allow this port range. |
 | agent.terminationGracePeriodSeconds | int | `18300` | Tasks are drained during the termination grace period, so this should be sufficiently long relative to the maximum run time to ensure graceful shutdown |
 | agent.tolerations | list | `[]` | Node tolerations for agent scheduling to nodes with taints Ref: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/ |
-| logging | object | `{"image":{"registry":"","repository":"circleci/logging-collector","tag":"3.1.15-10421-ebda493"},"rbac":{"create":true,"role":{"name":"logging-collector","rules":[]}},"serviceAccount":{"annotations":{},"create":true,"name":"logging-collector","secret":{"name":"logging-collector-token"}}}` | Configuration values for the logging containers. These containers run alongside service containers and stream their logs to the CircleCI UI |
+| logging | object | `{"image":{"registry":"","repository":"circleci/logging-collector","tag":"3.1.15-10421-ebda493"},"rbac":{"create":true,"role":{"name":"logging-collector","rules":[]}},"resourceUsage":{"enabled":false},"serviceAccount":{"annotations":{},"create":true,"name":"logging-collector","secret":{"name":"logging-collector-token"}}}` | Configuration values for the logging containers. These containers run alongside service containers and stream their logs to the CircleCI UI |
 | logging.image.registry | string | `""` | Container registry for the logging collector image |
 | logging.image.repository | string | `"circleci/logging-collector"` | Repository name for the logging collector image |
 | logging.image.tag | string | `"3.1.15-10421-ebda493"` | Image tag for the logging collector. Should match container agent version to ensure compatibility. |
@@ -111,6 +111,7 @@ The command removes all the Kubernetes objects associated with the chart and del
 | logging.rbac.create | bool | `true` | Whether to create RBAC resources |
 | logging.rbac.role.name | string | `"logging-collector"` | Name of the role |
 | logging.rbac.role.rules | list | `[]` | Additional rules for the role See https://circleci.com/docs/container-runner/#container-permissions for minimal required permissions |
+| logging.resourceUsage.enabled | bool | `false` | Mount the node's cgroups read-only into the logging container of task pods with service containers, so it reports the whole pod's CPU and memory use. Needs hostPath volumes, which Pod Security baseline and restricted reject. Otherwise, each task reports its primary container's own use. |
 | logging.serviceAccount | object | `{"annotations":{},"create":true,"name":"logging-collector","secret":{"name":"logging-collector-token"}}` | Service account for the logging collector container that gets mounted in task pods when service containers are present. Requires minimal permissions to collect service container logs. |
 | logging.serviceAccount.annotations | object | `{}` | Annotations to add to the service account |
 | logging.serviceAccount.create | bool | `true` | Whether to create the service account |
