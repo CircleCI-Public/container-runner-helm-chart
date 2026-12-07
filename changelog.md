@@ -1,6 +1,7 @@
 # Container Agent Helm Chart Changelog
 
 # Edge
+- [#115](https://github.com/CircleCI-Public/container-runner-helm-chart/pull/115) Added `logging.resourceUsage.enabled`, so the logging container of task pods with service containers reports the whole pod's CPU and memory use, through a read-only `hostPath` mount of the node's cgroups. It's off by default, and needs container-agent 3.1.16.
 - [#110](https://github.com/CircleCI-Public/container-runner-helm-chart/pull/110) SSH reruns: `TCPRoute` resources now use the `gateway.networking.k8s.io/v1` API version. Gateway API v1.6 or later is now required for SSH reruns.
 
 # 101.1.8

@@ -35,12 +35,18 @@ tests:
           content:
             name: KUBE_LOGGING_SECRET
             value: "logging-collector-token"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: KUBE_LOGGING_RESOURCE_USAGE
+            value: "false"
   - it: should override the default logging collector configuration
     set:
       logging.image.registry: foo
       logging.image.repository: bar
       logging.image.tag: baz
       logging.serviceAccount.secret.name: my-custom-secret
+      logging.resourceUsage.enabled: true
     asserts:
       - contains:
           path: spec.template.spec.containers[0].env
@@ -52,6 +58,11 @@ tests:
           content:
             name: KUBE_LOGGING_SECRET
             value: "my-custom-secret"
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: KUBE_LOGGING_RESOURCE_USAGE
+            value: "true"
 
   - it: should override the default garbage collection settings
     set:
