@@ -377,7 +377,7 @@ logging:
     # containers, so it reports the whole pod's CPU and memory use. Needs hostPath volumes, which
     # Pod Security baseline and restricted reject. Otherwise, each task reports its primary
     # container's own use.
-    enabled: false
+    enabled: true
 
 # -- Proxy Support for Container Agent
 proxy:

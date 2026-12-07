@@ -39,7 +39,7 @@ tests:
           path: spec.template.spec.containers[0].env
           content:
             name: KUBE_LOGGING_RESOURCE_USAGE
-            value: "false"
+            value: "true"
   - it: should override the default logging collector configuration
     set:
       logging.image.registry: foo
