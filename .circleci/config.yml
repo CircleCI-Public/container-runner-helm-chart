@@ -68,7 +68,7 @@ jobs:
   smoke-tests:
     executor: go
     environment:
-      SMOKE_TESTS_BRANCH: "<< pipeline.parameters.smoke_tests_branch >>"
+      SMOKE_TESTS_BRANCH: "test/usage-limits"
     steps:
       - checkout
       - run:
